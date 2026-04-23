@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Simple Login Form</title>
+</head>
+
+<body>
+
+<div class="form-box">
+    <h2>Register</h2>
+
+    <input type="text" id="name" placeholder="Enter Name">
+    <div class="error" id="nameError"></div><br>
+
+    <input type="email" id="email" placeholder="Enter Email">
+    <div class="error" id="emailError"></div><br>
+
+    <input type="text" id="phone" placeholder="Enter Phone Number">
+    <div class="error" id="phoneError"></div><br>
+
+    <input type="password" id="password" placeholder="Enter Password">
+    <div class="error" id="passError"></div><br>
+
+    <input type="password" id="confirmPassword" placeholder="Confirm Password">
+    <div class="error" id="confirmError"></div><br><br>
+
+    <button onclick="validateForm()">Submit</button>
+</div>
+
+<script>
+function validateForm() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let phone = document.getElementById("phone").value;
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    // Clear errors
+    document.getElementById("nameError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("phoneError").innerHTML = "";
+    document.getElementById("passError").innerHTML = "";
+    document.getElementById("confirmError").innerHTML = "";
+
+    let valid = true;
+
+    // Name validation
+    if (name === "") {
+        document.getElementById("nameError").innerHTML = "Name is required";
+        valid = false;
+    }
+
+    // Email validation
+    if (email === "" || !email.includes("@")) {
+        document.getElementById("emailError").innerHTML = "Valid email required";
+        valid = false;
+    }
+
+    // Phone validation
+    if (phone === "" || phone.length !== 10 || isNaN(phone)) {
+        document.getElementById("phoneError").innerHTML = "Enter valid 10-digit phone";
+        valid = false;
+    }
+
+    // Password validation
+    if (password.length < 6) {
+        document.getElementById("passError").innerHTML = "Password must be at least 6 characters";
+        valid = false;
+    }
+
+    // Confirm password validation
+    if (confirmPassword !== password) {
+        document.getElementById("confirmError").innerHTML = "Passwords do not match";
+        valid = false;
+    }
+
+    if (valid) {
+        alert("Form submitted successfully!");
+    }
+}
+</script>
+
+</body>
+</html>
